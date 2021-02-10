@@ -60,7 +60,7 @@ The values of both thresholds can be fractional (the slider does not always allo
 The remaining black area is excluded from curves.
 
 ## Results table
-All points of curves are reported in Results table. It can be stored (as csv, for example) and loaded using standard ImageJ function _File->Import->Results_. When loaded, tracings can be again added to overlay/ROI manager using [[Load and Show Curves]] command.
+All points of curves are reported in _Results_ table. It can be stored (as csv, for example) and loaded using standard ImageJ function _File->Import->Results_. When loaded, tracings can be again added to overlay/ROI manager using [[Load and Show Curves]] command.
 
 Columns are: 
 1. _Label_ = A text string that codes a unique contour (curve) name. The format is "contour\_f\_(stack's frame number)\_c\_(contour number)"
@@ -71,6 +71,6 @@ Columns are:
 6. _Y (px)_ = _y_ coordinate of the point
 7. _Angle of normal (radians)_ = direction of the vector, perpendicular to curve at the current point
 8. _Response_ = the value of saliency (used in threshold map), i.e. kind of degree of probability that current point belongs to a curve.
-9. _Width left/right (px)_ = if "_Compute line width_" option was selected, provides distance in pixels to the boundaries of the curve along the normal vector (#7) emanating from the current point's _x_,_y_ coordinates. Left/right is defined by direction of movement along point's numeration. 
-10. _Assymetry_ = reports, if the line's cross-section intensity profile at this point is asymmetric. Zero value corresponds to the symmetric profile, positive values correspond to the prevalence of left half, negative values correspond to the prevalence of the right half of the curve. 
+9. _Width left/right (px)_ = if "_Compute line width_" option was selected, provides distance in pixels to the boundaries of the curve along the normal vector (#7) emanating from the current point's _x_,_y_ coordinates. Left/right is defined by the direction of movement along point's numeration. 
+10. _Asymmetry_ = this value reports if the line's cross-section intensity profile at this point is asymmetric. Zero value corresponds to the symmetric profile, positive values correspond to the prevalence of the left half, negative values correspond to the prevalence of the right half of the curve. 
 11. _Contrast_ = a degree of line's brightness, i.e. its center intensity with respect to the background.
