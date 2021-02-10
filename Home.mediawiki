@@ -8,8 +8,9 @@ Getting started:
 
 <br />
 
-'''Main features''':
+Main '''curve tracing''' algorithm used by the plugin is:
 * '''[[Source Steger's Algorithm]]'''
+after tracing you can:
 * '''[[Fit Gaussian to Curves]]'''
 * '''[[Load and Show Curves]]'''
 
