@@ -1,8 +1,14 @@
-This is main curve extraction algorithm that is based on the source code from [this paper](http://www.sciencedirect.com/science/article/pii/S107731421200118X). Some time ago I wrote a [blog post](http://katpyxa.info/feedbacks/?p=154) about it. It is very similar to the [Ridge Detection](https://imagej.net/Ridge_Detection) plugin, they both are based on the same C code from the mentioned paper (but the user interface and implementations are different).
+This is the main curve extraction algorithm that is based on the source code from [this paper](http://www.sciencedirect.com/science/article/pii/S107731421200118X). Some time ago I wrote a [blog post](http://katpyxa.info/feedbacks/?p=154) about it. It is very similar to the [Ridge Detection](https://imagej.net/Ridge_Detection) plugin, they both are based on the same C code from the mentioned paper (but the user interface and implementations are different).
+
+There are two steps in line detection. 
+
+The first one is a specification of parameters in dialog.
+
+The second (see below) is a determination of lower and upper tracing thresholds.
 
 Upon start, detection parameters window appears:
 
-![parameters dialog](http://katpyxa.info/software/CurveTrace/CurveTrace_Steger_params.png)
+![parameters dialog](http://katpyxa.info/software/CurveTrace/CurveTrace_Steger_params_.png)
 
 Here is a brief explanation:
  
@@ -11,10 +17,6 @@ Depending on the image type you have, the plugin can detect white lines in a bla
 
 ### Line width (SD of profile)
 This is the approximate width of lines/curves **in pixels**. For curves observed in microscopy images, their transverse intensity profile is very often Gaussian (reflecting PSF of a microscope). More precisely, this line width is a standard deviation of this Gaussian. For your specific images, before starting the plugin, you can draw a small line ROI perpendicular to a typical curve, get intensity profile (_Analyze->Plot Profile_), fit it to a Gaussian function (_Data->Add Fit.../Fit Function:Gaussian_) and get the value of SD (parameter _d_ value, should be in pixels). It is an estimate, I recommend trying different values around it and choose the best result.
-
-### Maximum angle difference
-
-This parameter provides an estimate of the expected shape of curves. It has units of degrees (angle) and ranges from 0 to 180. Smaller values correspond to more straight curves/lines, while higher values correspond to the "curvy" or more bent shapes. If the algorithm detects filaments that are too "curvy" (bent), this parameter needs to be decreased.
 
 ### Extend line ends
 In this case the plugin will try to continue (extend) ends of detected lines for the length of the value, specified by "**Maximum line extension**" parameter. 
@@ -38,4 +40,13 @@ If this option is unchecked, the plugin returns only line segments (central posi
 Upon selection of this option, the plugin tries to estimate line width by detecting its left and right boundaries (assuming Gaussian/parabolic profile). See the reference paper above for the details of the procedure. "**Maximum width search**" parameter limits the search of line boundaries to the provided value. 
 
 ### Add to overlay and RoiManager
-Detected curves will be added to image overlay and RoiManager. Overlay will be deleted first, while curve ROIs will be added to ROI manager (and any previously added ROIs will be preserved). "**Average width**" and "**boundaries**" option will work only if **"Compute line width**" option above was selected. Colors of added lines are specified by the selection box.
+Detected curves will be added to the image overlay and RoiManager. The existing overlay will be removed, while new curves ROIs will be added to the ROI manager (any previously added ROIs will be preserved). "**Average width**" and "**boundaries**" option will work only if **"Compute line width**" option above was selected. The colors of added lines are specified by the selection box.
+
+## Threshold selection
+
+After clicking OK, line tracing threshold selection windows appear:
+![threshold selection](http://katpyxa.info/software/CurveTrace/CurveTrace_threshold.png)
+
+Here, on the left is an example image. In the middle is the saliency map, it is precomputed 
+
+There are lower thresh
